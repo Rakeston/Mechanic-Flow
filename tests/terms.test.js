@@ -52,6 +52,7 @@ test('the website and app both expose the terms trigger', async () => {
 test('the home page advertises bidding with disappearing banner rails', async () => {
   const html = await readFile(join(ROOT, 'public/index.html'), 'utf8');
   const banners = await readFile(join(ROOT, 'public/js/banners.js'), 'utf8');
+  const styles = await readFile(join(ROOT, 'public/styles.css'), 'utf8');
 
   assert.match(html, /id="reassurance"/);
   assert.match(html, /id="banner-track-down"/);
@@ -61,9 +62,11 @@ test('the home page advertises bidding with disappearing banner rails', async ()
   assert.match(html, /id="bid-board"/);
 
   // Banners scroll in both directions and then disappear.
-  assert.match(banners, /banner-down/);
-  assert.match(banners, /banner-up/);
+  assert.match(banners, /banner-track-down/);
+  assert.match(banners, /banner-track-up/);
+  assert.match(styles, /@keyframes banner-down/);
+  assert.match(styles, /@keyframes banner-up/);
   assert.match(banners, /is-retiring/);
-  assert.match(banners, /free to post|Post your job free/i);
-  assert.match(banners, /no card is taken until you accept a bid/i);
+  assert.match(banners, /Post your job free/i);
+  assert.match(banners, /No card is taken until you accept a bid/i);
 });

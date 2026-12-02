@@ -38,7 +38,7 @@ test('technicians bid with price, ETA and rating at no cost', () => {
 
 test('a job keeps the same bids between reads', () => {
   resetBidding();
-  const created = createJob({ serviceId: 'tow', city: 'houston' });
+  const created = createJob({ serviceId: 'full-service', city: 'houston' });
   const reread = getJob(created.id);
   assert.deepEqual(
     reread.bids.map((bid) => bid.id),
@@ -73,13 +73,13 @@ test('accepting a cash bid requires the mandatory 10% card fee', () => {
 
 test('a job cannot accept two bids, and unknown bids are rejected', () => {
   resetBidding();
-  const job = createJob({ serviceId: 'tow', city: 'san-antonio' });
+  const job = createJob({ serviceId: 'full-service', city: 'san-antonio' });
   acceptBid(job.id, job.bids[0].id, 'card');
 
   assert.throws(() => acceptBid(job.id, job.bids[1].id, 'card'), /already has an accepted bid/);
   assert.throws(() => acceptBid('job_missing', job.bids[0].id, 'card'), /Job not found/);
 
-  const fresh = createJob({ serviceId: 'tow', city: 'austin' });
+  const fresh = createJob({ serviceId: 'full-service', city: 'austin' });
   assert.throws(() => acceptBid(fresh.id, 'bid_nope', 'card'), /Bid not found/);
 });
 
