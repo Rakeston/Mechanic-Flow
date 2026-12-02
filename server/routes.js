@@ -17,6 +17,8 @@ import { CASH_FEE_POLICY } from './payments.js';
 import { startSimulation, stopSimulation } from './tracking.js';
 import { CITIES, PROFESSIONS } from './cities.js';
 import { citySnapshot, snapshot, subscribe as subscribeFleet } from './fleet.js';
+import { acceptBid, createJob, getJob, sampleJob } from './bidding.js';
+import { getCareers } from './careers.js';
 
 function handle(handler) {
   return (req, res, next) => {
@@ -113,6 +115,47 @@ export function registerRoutes(app) {
   app.get('/api/services', (req, res) => {
     res.json({ services: listServices(), currency: 'USD', cashFeeRate: 0.1, cashFeePolicy: CASH_FEE_POLICY });
   });
+
+  /** Careers: hundreds of openings across the covered cities. */
+  app.get('/api/careers', (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(getCareers());
+  });
+
+  /**
+   * Customer bidding. Posting a job and reading bids is free and needs no
+   * sign-up; the customer only pays after accepting a bid.
+   */
+  app.get('/api/bidding/sample', (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ job: sampleJob(), freeToPost: true, noSignupRequired: true });
+  });
+
+  app.post(
+    '/api/jobs',
+    handle((req, res) => {
+      const job = createJob(req.body ?? {});
+      res.status(201).json({ job, freeToPost: true, noSignupRequired: true });
+    }),
+  );
+
+  app.get(
+    '/api/jobs/:id',
+    handle((req, res) => {
+      const job = getJob(req.params.id);
+      if (!job) return res.status(404).json({ error: 'Job not found', code: 'JOB_NOT_FOUND' });
+      res.setHeader('Cache-Control', 'no-store');
+      res.json({ job });
+    }),
+  );
+
+  app.post(
+    '/api/jobs/:id/accept',
+    handle((req, res) => {
+      const result = acceptBid(req.params.id, req.body?.bidId, req.body?.paymentMethod);
+      res.json(result);
+    }),
+  );
 
   app.get('/api/mechanics', (req, res) => {
     res.json({ mechanics, customerLocation: CUSTOMER_LOCATION });
