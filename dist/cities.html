@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mechanic-Flow — live city maps</title>
+    <meta
+      name="description"
+      content="Live maps for every Mechanic-Flow city. Watch tow operators, mobile mechanics, tire techs and other professions move along city streets and highways."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="page">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">MF</span>
+          Mechanic-Flow
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/">Website</a>
+          <a href="/app.html">Customer app</a>
+          <a href="/cities.html" aria-current="page">Live city maps</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero map-hero">
+        <div class="wrap">
+          <p class="eyebrow">Live coverage</p>
+          <h1>Live maps in every city</h1>
+          <p class="lede">
+            Every dot is a working provider moving along real city streets and highways. Colours
+            tell you the profession at a glance — tow operators, mobile mechanics, tire techs,
+            locksmiths, auto electricians and fuel delivery.
+          </p>
+          <div class="legend" id="legend" aria-label="Profession colours"></div>
+          <p class="stream-status" id="stream-status" role="status" aria-live="polite">
+            Connecting to the live feed…
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="city-grid" id="city-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="/" style="margin-bottom: 0.8rem">
+              <span class="brand-mark" aria-hidden="true">MF</span>
+              Mechanic-Flow
+            </a>
+            <div class="copyright">
+              <strong>© 2026 Mechanic-Flow. All Rights Reserved.</strong>
+              <span>Mechanic-Flow and its original branding, website content, graphics, and proprietary software are protected by applicable intellectual property laws.</span>
+              <span>Unauthorized copying, reproduction, distribution, or commercial use of protected materials is prohibited.</span>
+              <span>Mechanic-Flow is a proprietary automotive service marketplace.</span>
+            </div>
+          </div>
+          <div>
+            <h4>Marketplace</h4>
+            <ul>
+              <li><a href="/app.html">Book a service</a></li>
+              <li><a href="/app.html">Track your mechanic</a></li>
+              <li><a href="/cities.html">Live city maps</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Payment policy</h4>
+            <ul>
+              <li>Card payments settle the full total</li>
+              <li>Cash jobs require the 10% fee by card</li>
+              <li>No dispatch until the payment clears</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/cities.js"></script>
+  </body>
+</html>

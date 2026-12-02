@@ -786,3 +786,188 @@ textarea:focus {
   display: block;
   margin-top: 0.35rem;
 }
+
+/* ---- Live city maps ---- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin: 1.1rem 0 0.6rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.chip-dot {
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+
+.stream-status {
+  margin: 0 0 1.1rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.1rem;
+}
+
+.city-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--panel), var(--ink-soft));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.city-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem 0.6rem;
+}
+
+.city-head h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+}
+
+.city-head .state {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.city-sub {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pulse {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+.city-map {
+  position: relative;
+  background: radial-gradient(circle at 50% 40%, #121a25, #0a0e14 70%);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.city-map svg {
+  display: block;
+  width: 100%;
+  height: 300px;
+}
+
+.city-card-compact .city-map svg {
+  height: 210px;
+}
+
+.way {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.way-highway {
+  stroke: #3b4c63;
+}
+
+.way-street {
+  stroke: #26313f;
+}
+
+.way-label {
+  fill: #6f819a;
+  font-size: 8px;
+  font-family: inherit;
+  letter-spacing: 0.04em;
+}
+
+.unit-dot {
+  stroke: rgba(6, 10, 16, 0.85);
+  stroke-width: 1;
+  transition: cx 0.9s linear, cy 0.9s linear;
+}
+
+.unit-halo {
+  transition: cx 0.9s linear, cy 0.9s linear;
+}
+
+.city-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem 0.85rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.city-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.6rem;
+}
+
+.city-counts .count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.city-clock {
+  font-variant-numeric: tabular-nums;
+}
