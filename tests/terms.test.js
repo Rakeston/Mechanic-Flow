@@ -67,6 +67,9 @@ test('the home page advertises bidding with disappearing banner rails', async ()
   assert.match(styles, /@keyframes banner-down/);
   assert.match(styles, /@keyframes banner-up/);
   assert.match(banners, /is-retiring/);
-  assert.match(banners, /Post your job free/i);
-  assert.match(banners, /No card is taken until you accept a bid/i);
+  // The rail copy lives in the dictionary now so it follows the language picker.
+  const dictionary = await readFile(join(ROOT, 'public/i18n/en.js'), 'utf8');
+  assert.match(dictionary, /Post your job free/i);
+  assert.match(dictionary, /No card is taken until you accept a bid/i);
+  assert.match(banners, /bn\.1t/);
 });
