@@ -118,6 +118,16 @@ export default {
   'map.unit': '{label} · {way} · {speed} mph',
   'map.live': 'Live',
   'map.highways': '{highways} highways · {corridors} corridors',
+  'map.live': 'Live',
+  'map.status': '{total} providers live across {cities} cities · updated just now',
+  'map.localTime': '{time} local',
+  'map.reconnect': 'Live feed interrupted — reconnecting…',
+  'map.restored': 'Live feed restored.',
+
+  // ------------------------------------------------------ terms dialog chrome
+  'terms.title': 'Terms & Agreements',
+  'terms.close': 'Close terms and agreements',
+  'terms.updated': 'Mechanic-Flow · Last updated {date}',
 
   // ---------------------------------------------------- professions (legend)
   'prof.mechanic': 'Mobile mechanic',
