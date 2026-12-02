@@ -1,3 +1,4 @@
+import { mountLiveMaps } from './livemaps.js';
 import { api, el, money } from './api.js';
 
 async function renderServices() {
@@ -35,3 +36,14 @@ async function renderServices() {
 }
 
 renderServices();
+
+// Live city maps sit directly under the "Your mechanic comes to you" hero.
+const homeMapGrid = document.querySelector('#home-city-grid');
+if (homeMapGrid) {
+  mountLiveMaps({
+    grid: homeMapGrid,
+    legend: document.querySelector('#home-city-legend'),
+    status: document.querySelector('#home-city-status'),
+    compact: true,
+  });
+}
