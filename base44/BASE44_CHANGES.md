@@ -327,3 +327,31 @@ Run through this on the base44 site once the changes are in.
 Contact addresses are still placeholders in the store listings
 (`careers@mechanic-flow.example`); replace them with a real mailbox on your domain before
 submitting to Google Play or Apple.
+
+---
+
+## Part D — where each piece goes in base44
+
+base44 owns mechanic-flow.com, so this port is the live implementation. Put each piece in
+the right layer rather than pasting everything into one page.
+
+| Piece | Where it belongs |
+| --- | --- |
+| B1 theme tokens, B7 keyframes | Global / custom CSS for the site, so every page inherits them |
+| B2 copyright notice | The shared footer used by every page — one edit, all pages |
+| B7 banner rails + copy | Home page section directly under "Your mechanic comes to you" |
+| B3 cash fee + dispatch guard | A **backend function**, never browser code |
+| B4 `/api/time` | A **backend function** that returns the current epoch milliseconds |
+| B5 professions and cities | Shared data used by the map page and the bidding job form |
+| B6 careers roles | Data behind the careers page cards and the per-city table |
+| Language dictionary | Client script loaded on every page (B8 `applyLanguage`) |
+
+Two rules that matter more than placement:
+
+1. **Money and time belong on the server.** A fee calculated in browser JavaScript can be
+   edited by anyone with developer tools, and a timestamp taken from a visitor's device is
+   whatever that device claims. Both `quoteTotal()` and the clock reading must come from
+   base44's backend functions.
+2. **Export or back up before you paste.** If your builder regenerates a page, it can
+   overwrite hand-added markup. Paste Part A first, then the Part B snippets, then run the
+   Part C checklist — and re-run it after any later rebuild of the site.
