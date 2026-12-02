@@ -19,10 +19,12 @@
           Mechanic-Flow
         </a>
         <nav class="site-nav" aria-label="Main">
-          <a href="#services">Services</a>
           <a href="#live-maps">Live maps</a>
+          <a href="#bidding">Bidding</a>
+          <a href="#services">Services</a>
           <a href="#how-it-works">How it works</a>
           <a href="#payments">Payments</a>
+          <a href="/careers.html">Careers</a>
           <a class="btn btn-primary" href="/app">Open the app</a>
         </nav>
       </div>
@@ -58,6 +60,66 @@
             is paid in cash to the mechanic on completion.
           </p>
         </aside>
+      </section>
+
+      <section id="reassurance" class="reassurance" aria-labelledby="reassurance-title">
+        <div class="reassurance-head">
+          <div>
+            <p class="eyebrow">Help is on the way</p>
+            <h2 id="reassurance-title">Post free. Pick a bid. Pay only when you accept.</h2>
+            <p class="reassurance-sub">
+              No account and no card to see bids — and technicians bid at no cost either.
+            </p>
+          </div>
+          <button type="button" class="reassurance-close" id="reassurance-dismiss">
+            Dismiss
+          </button>
+        </div>
+        <div class="banner-rail">
+          <div class="banner-track banner-track-down" id="banner-track-down"></div>
+        </div>
+        <div class="banner-rail">
+          <div class="banner-track banner-track-up" id="banner-track-up"></div>
+        </div>
+      </section>
+
+      <section id="bidding">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Customer bidding</p>
+            <h2>Name the job. Let technicians bid for it.</h2>
+          </div>
+          <p>
+            Posting a job is free and needs no account. Technicians bid free too, and no card is
+            charged until you accept one bid.
+          </p>
+        </div>
+
+        <div class="bid-points">
+          <article class="bid-point">
+            <strong>Free to post</strong>
+            <span>No sign-up, no listing fee, no card needed to read the bids.</span>
+          </article>
+          <article class="bid-point">
+            <strong>Price, ETA and rating together</strong>
+            <span>Every bid shows what you pay, when they arrive and how they are rated.</span>
+          </article>
+          <article class="bid-point">
+            <strong>Nothing charged until you accept</strong>
+            <span>Cash jobs add the mandatory 10% card fee, shown before you confirm.</span>
+          </article>
+        </div>
+
+        <div class="section-head bid-board-head">
+          <h3>Live bid board</h3>
+          <span class="pill" id="bid-board-status" role="status" aria-live="polite">Loading bids…</span>
+        </div>
+        <div class="bid-board" id="bid-board" aria-live="polite"></div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/app">Post a job free</a>
+          <a class="btn btn-ghost" href="/careers.html">Technicians: 845 openings</a>
+        </div>
       </section>
 
       <section id="live-maps">
@@ -153,9 +215,11 @@
           <div>
             <nav class="footer-links" aria-label="Footer">
               <a href="/app">Customer app</a>
+              <a href="#bidding">Customer bidding</a>
               <a href="#services">Services</a>
               <a href="#payments">Cash payment policy</a>
-              <a href="#how-it-works">How it works</a>
+              <a href="/careers.html">Careers</a>
+              <button type="button" class="link-button" data-terms-open>Terms &amp; Agreements</button>
             </nav>
             <p class="footer-note">
               Prices in USD. Card payments are processed at booking. Cash handling fees are
@@ -166,6 +230,7 @@
       </div>
     </footer>
 
+    <script type="module" src="/js/terms.js"></script>
     <script type="module" src="/js/site.js"></script>
   </body>
 </html>
