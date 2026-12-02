@@ -128,6 +128,7 @@ export default {
   'terms.title': 'Terms & Agreements',
   'terms.close': 'Close terms and agreements',
   'terms.updated': 'Mechanic-Flow · Last updated {date}',
+  'foot.privacy': 'Privacy',
 
   // ---------------------------------------------------- professions (legend)
   'prof.mechanic': 'Mobile mechanic',

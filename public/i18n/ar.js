@@ -342,6 +342,7 @@ export default {
   'terms.title': 'الشروط والاتفاقيات',
   'terms.close': 'إغلاق الشروط والاتفاقيات',
   'terms.updated': 'Mechanic-Flow · آخر تحديث {date}',
+  'foot.privacy': 'الخصوصية',
   'prof.mechanic': 'ميكانيكي متنقل',
   'prof.tow': 'سائق سحب',
   'prof.tire': 'فني إطارات',

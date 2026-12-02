@@ -343,6 +343,7 @@ export default {
   'terms.title': 'Términos y acuerdos',
   'terms.close': 'Cerrar términos y acuerdos',
   'terms.updated': 'Mechanic-Flow · Última actualización: {date}',
+  'foot.privacy': 'Privacidad',
   'prof.mechanic': 'Mecánico móvil',
   'prof.tow': 'Operador de grúa',
   'prof.tire': 'Técnico de llantas',
