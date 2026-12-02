@@ -3,9 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Mechanic-Flow — Mobile mechanics, live tracking and upfront pricing</title>
+    <title data-i18n="page.title.home">Mechanic-Flow — Mobile mechanics, live tracking and upfront pricing</title>
     <meta
       name="description"
+      data-i18n-content="page.desc.home"
       content="Mechanic-Flow is a proprietary automotive service marketplace. Book a certified mobile mechanic, track the drive in real time and chat while they are on the way."
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -18,14 +19,15 @@
           <span class="brand-mark" aria-hidden="true">MF</span>
           Mechanic-Flow
         </a>
-        <nav class="site-nav" aria-label="Main">
-          <a href="#live-maps">Live maps</a>
-          <a href="#bidding">Bidding</a>
-          <a href="#services">Services</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#payments">Payments</a>
-          <a href="/careers.html">Careers</a>
-          <a class="btn btn-primary" href="/app">Open the app</a>
+        <nav class="site-nav" aria-label="Main" data-i18n-aria="nav.main">
+          <a href="#live-maps" data-i18n="nav.liveMaps">Live maps</a>
+          <a href="#bidding" data-i18n="nav.bidding">Bidding</a>
+          <a href="#services" data-i18n="nav.services">Services</a>
+          <a href="#how-it-works" data-i18n="nav.howItWorks">How it works</a>
+          <a href="#payments" data-i18n="nav.payments">Payments</a>
+          <a href="/careers.html" data-i18n="nav.careers">Careers</a>
+          <div class="lang-picker" data-lang-picker></div>
+          <a class="btn btn-primary" href="/app" data-i18n="nav.openApp">Open the app</a>
         </nav>
       </div>
     </header>
@@ -33,29 +35,29 @@
     <main class="wrap">
       <section class="hero">
         <div>
-          <p class="eyebrow">Certified mobile mechanics</p>
-          <h1>Your mechanic comes to you — and you watch every minute.</h1>
-          <p class="lede">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Certified mobile mechanics</p>
+          <h1 data-i18n="hero.title">Your mechanic comes to you — and you watch every minute.</h1>
+          <p class="lede" data-i18n="hero.lede">
             Book a vetted mechanic for your driveway, track their GPS position live and chat in the
             app while they drive. Prices are confirmed before a single tool comes out of the van.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="/app">Book a service</a>
-            <a class="btn btn-ghost" href="#payments">Cash payment policy</a>
+            <a class="btn btn-primary" href="/app" data-i18n="hero.book">Book a service</a>
+            <a class="btn btn-ghost" href="#payments" data-i18n="hero.cashPolicy">Cash payment policy</a>
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Example cash quote">
+        <aside class="hero-card" aria-label="Example cash quote" data-i18n-aria="hero.cardAria">
           <div class="section-head" style="margin-bottom: 0.6rem">
-            <h3 style="margin: 0">Example: brake pads, paid in cash</h3>
-            <span class="pill">10% fee applies</span>
+            <h3 style="margin: 0" data-i18n="hero.cardTitle">Example: brake pads, paid in cash</h3>
+            <span class="pill" data-i18n="hero.pill">10% fee applies</span>
           </div>
-          <div class="fee-row"><span>Brake Pad Replacement</span><strong>$189.50</strong></div>
+          <div class="fee-row"><span data-i18n="hero.service">Brake Pad Replacement</span><strong>$189.50</strong></div>
           <div class="fee-row fee">
-            <span>Cash handling fee (mandatory 10%)</span><strong>$18.95</strong>
+            <span data-i18n="hero.feeLabel">Cash handling fee (mandatory 10%)</span><strong>$18.95</strong>
           </div>
-          <div class="fee-row total"><span>Charged to your card now</span><strong>$18.95</strong></div>
-          <p class="hint">
+          <div class="fee-row total"><span data-i18n="hero.totalLabel">Charged to your card now</span><strong>$18.95</strong></div>
+          <p class="hint" data-i18n="hero.hint">
             The 10% fee is charged to a credit or debit card before dispatch. The remaining $189.50
             is paid in cash to the mechanic on completion.
           </p>
@@ -65,13 +67,13 @@
       <section id="reassurance" class="reassurance" aria-labelledby="reassurance-title">
         <div class="reassurance-head">
           <div>
-            <p class="eyebrow">Help is on the way</p>
-            <h2 id="reassurance-title">Post free. Pick a bid. Pay only when you accept.</h2>
-            <p class="reassurance-sub">
+            <p class="eyebrow" data-i18n="re.eyebrow">Help is on the way</p>
+            <h2 id="reassurance-title" data-i18n="re.title">Post free. Pick a bid. Pay only when you accept.</h2>
+            <p class="reassurance-sub" data-i18n="re.sub">
               No account and no card to see bids — and technicians bid at no cost either.
             </p>
           </div>
-          <button type="button" class="reassurance-close" id="reassurance-dismiss">
+          <button type="button" class="reassurance-close" id="reassurance-dismiss" data-i18n="re.dismiss">
             Dismiss
           </button>
         </div>
@@ -86,10 +88,10 @@
       <section id="bidding">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Customer bidding</p>
-            <h2>Name the job. Let technicians bid for it.</h2>
+            <p class="eyebrow" data-i18n="bid.eyebrow">Customer bidding</p>
+            <h2 data-i18n="bid.title">Name the job. Let technicians bid for it.</h2>
           </div>
-          <p>
+          <p data-i18n="bid.lede">
             Posting a job is free and needs no account. Technicians bid free too, and no card is
             charged until you accept one bid.
           </p>
@@ -97,45 +99,44 @@
 
         <div class="bid-points">
           <article class="bid-point">
-            <strong>Free to post</strong>
-            <span>No sign-up, no listing fee, no card needed to read the bids.</span>
+            <strong data-i18n="bid.p1t">Free to post</strong>
+            <span data-i18n="bid.p1x">No sign-up, no listing fee, no card needed to read the bids.</span>
           </article>
           <article class="bid-point">
-            <strong>Price, ETA and rating together</strong>
-            <span>Every bid shows what you pay, when they arrive and how they are rated.</span>
+            <strong data-i18n="bid.p2t">Price, ETA and rating together</strong>
+            <span data-i18n="bid.p2x">Every bid shows what you pay, when they arrive and how they are rated.</span>
           </article>
           <article class="bid-point">
-            <strong>Nothing charged until you accept</strong>
-            <span>Cash jobs add the mandatory 10% card fee, shown before you confirm.</span>
+            <strong data-i18n="bid.p3t">Nothing charged until you accept</strong>
+            <span data-i18n="bid.p3x">Cash jobs add the mandatory 10% card fee, shown before you confirm.</span>
           </article>
         </div>
 
         <div class="section-head bid-board-head">
-          <h3>Live bid board</h3>
-          <span class="pill" id="bid-board-status" role="status" aria-live="polite">Loading bids…</span>
+          <h3 data-i18n="bid.board">Live bid board</h3>
+          <span class="pill" id="bid-board-status" role="status" aria-live="polite" data-i18n="bid.loading">Loading bids…</span>
         </div>
         <div class="bid-board" id="bid-board" aria-live="polite"></div>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/app">Post a job free</a>
-          <a class="btn btn-ghost" href="/careers.html">Technicians: 845 openings</a>
+          <a class="btn btn-primary" href="/app" data-i18n="bid.postFree">Post a job free</a>
+          <a class="btn btn-ghost" href="/careers.html" id="bid-tech-openings" data-i18n="bid.techOpenings" data-i18n-vars='{"count":"845"}'>Technicians: 845 openings</a>
         </div>
       </section>
 
       <section id="live-maps">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Live coverage</p>
-            <h2>Live maps in every city</h2>
+            <p class="eyebrow" data-i18n="map.eyebrow">Live coverage</p>
+            <h2 data-i18n="map.title">Live maps in every city</h2>
           </div>
           <p>
-            Each dot is a working provider moving along real streets and highways, colour coded by
-            profession — tow operators included.
-            <a href="/cities.html">Open the full map view</a>.
+            <span data-i18n="map.ledeHome">Each dot is a working provider moving along real streets and highways, colour coded by profession — tow operators included.</span>
+            <a href="/cities.html" data-i18n="map.openFull">Open the full map view</a>.
           </p>
         </div>
-        <div class="legend" id="home-city-legend" aria-label="Profession colours"></div>
-        <p class="stream-status" id="home-city-status" role="status" aria-live="polite">
+        <div class="legend" id="home-city-legend" aria-label="Profession colours" data-i18n-aria="map.legendAria"></div>
+        <p class="stream-status" id="home-city-status" role="status" aria-live="polite" data-i18n="map.connecting">
           Connecting to the live feed…
         </p>
         <div class="city-grid city-grid-compact" id="home-city-grid"></div>
@@ -144,39 +145,39 @@
       <section id="services">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Marketplace</p>
-            <h2>Services booked through Mechanic-Flow</h2>
+            <p class="eyebrow" data-i18n="svc.eyebrow">Marketplace</p>
+            <h2 data-i18n="svc.title">Services booked through Mechanic-Flow</h2>
           </div>
-          <p>Every price below is the cash price. Card payments show the same subtotal with no fee.</p>
+          <p data-i18n="svc.lede">Every price below is the cash price. Card payments show the same subtotal with no fee.</p>
         </div>
         <div class="grid grid-services" id="service-grid" aria-live="polite">
-          <p class="hint">Loading services…</p>
+          <p class="hint" data-i18n="svc.loading">Loading services…</p>
         </div>
       </section>
 
       <section id="how-it-works">
         <div class="section-head">
           <div>
-            <p class="eyebrow">How it works</p>
-            <h2>From booking to driveway in four steps</h2>
+            <p class="eyebrow" data-i18n="how.eyebrow">How it works</p>
+            <h2 data-i18n="how.title">From booking to driveway in four steps</h2>
           </div>
         </div>
         <div class="steps">
           <article class="step">
-            <h3>Choose the job</h3>
-            <p>Pick a service and see the fixed price before you commit.</p>
+            <h3 data-i18n="how.s1t">Choose the job</h3>
+            <p data-i18n="how.s1x">Pick a service and see the fixed price before you commit.</p>
           </article>
           <article class="step">
-            <h3>Confirm payment</h3>
-            <p>Pay by card, or pay the mandatory 10% cash fee by card to lock in a cash job.</p>
+            <h3 data-i18n="how.s2t">Confirm payment</h3>
+            <p data-i18n="how.s2x">Pay by card, or pay the mandatory 10% cash fee by card to lock in a cash job.</p>
           </article>
           <article class="step">
-            <h3>Watch the drive</h3>
-            <p>Live GPS tracking with an ETA, plus a chat box that shows accurate server times.</p>
+            <h3 data-i18n="how.s3t">Watch the drive</h3>
+            <p data-i18n="how.s3x">Live GPS tracking with an ETA, plus a chat box that shows accurate server times.</p>
           </article>
           <article class="step">
-            <h3>Get it fixed</h3>
-            <p>The mechanic completes the work and hands over a digital service record.</p>
+            <h3 data-i18n="how.s4t">Get it fixed</h3>
+            <p data-i18n="how.s4x">The mechanic completes the work and hands over a digital service record.</p>
           </article>
         </div>
       </section>
@@ -184,15 +185,16 @@
       <section id="payments">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Payments</p>
-            <h2>Cash jobs carry a mandatory 10% fee</h2>
+            <p class="eyebrow" data-i18n="pay.eyebrow">Payments</p>
+            <h2 data-i18n="pay.title">Cash jobs carry a mandatory 10% fee</h2>
           </div>
         </div>
         <div class="notice">
-          <strong>Cash payment policy.</strong> Customers who pay in cash must pay a mandatory 10%
+          <strong data-i18n="pay.strong">Cash payment policy.</strong>
+          <span data-i18n="pay.body">Customers who pay in cash must pay a mandatory 10%
           handling fee with a credit or debit card before the technician can be en route. The fee is
           10% of the service subtotal, it is calculated by Mechanic-Flow on the server, and it cannot
-          be waived or paid in cash. The remaining balance is paid in cash to the mechanic.
+          be waived or paid in cash. The remaining balance is paid in cash to the mechanic.</span>
         </div>
       </section>
     </main>
@@ -206,22 +208,22 @@
               Mechanic-Flow
             </a>
             <div class="copyright">
-              <strong>© 2026 Mechanic-Flow. All Rights Reserved.</strong>
-              <span>Mechanic-Flow and its original branding, website content, graphics, and proprietary software are protected by applicable intellectual property laws.</span>
-              <span>Unauthorized copying, reproduction, distribution, or commercial use of protected materials is prohibited.</span>
-              <span>Mechanic-Flow is a proprietary automotive service marketplace.</span>
+              <strong data-i18n="copy.line1">© 2026 Mechanic-Flow. All Rights Reserved.</strong>
+              <span data-i18n="copy.line2">Mechanic-Flow and its original branding, website content, graphics, and proprietary software are protected by applicable intellectual property laws.</span>
+              <span data-i18n="copy.line3">Unauthorized copying, reproduction, distribution, or commercial use of protected materials is prohibited.</span>
+              <span data-i18n="copy.line4">Mechanic-Flow is a proprietary automotive service marketplace.</span>
             </div>
           </div>
           <div>
-            <nav class="footer-links" aria-label="Footer">
-              <a href="/app">Customer app</a>
-              <a href="#bidding">Customer bidding</a>
-              <a href="#services">Services</a>
-              <a href="#payments">Cash payment policy</a>
-              <a href="/careers.html">Careers</a>
-              <button type="button" class="link-button" data-terms-open>Terms &amp; Agreements</button>
+            <nav class="footer-links" aria-label="Footer" data-i18n-aria="nav.footer">
+              <a href="/app" data-i18n="foot.customerApp">Customer app</a>
+              <a href="#bidding" data-i18n="foot.bidding">Customer bidding</a>
+              <a href="#services" data-i18n="foot.services">Services</a>
+              <a href="#payments" data-i18n="foot.cashPolicy">Cash payment policy</a>
+              <a href="/careers.html" data-i18n="foot.careers">Careers</a>
+              <button type="button" class="link-button" data-terms-open data-i18n="foot.terms">Terms &amp; Agreements</button>
             </nav>
-            <p class="footer-note">
+            <p class="footer-note" data-i18n="foot.pricesNote">
               Prices in USD. Card payments are processed at booking. Cash handling fees are
               non-refundable once a mechanic is dispatched.
             </p>
