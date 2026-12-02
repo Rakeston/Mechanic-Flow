@@ -15,6 +15,8 @@ import {
 } from './store.js';
 import { CASH_FEE_POLICY } from './payments.js';
 import { startSimulation, stopSimulation } from './tracking.js';
+import { CITIES, PROFESSIONS } from './cities.js';
+import { citySnapshot, snapshot, subscribe as subscribeFleet } from './fleet.js';
 
 function handle(handler) {
   return (req, res, next) => {
@@ -42,6 +44,69 @@ export function registerRoutes(app) {
       serverTimeMs,
       iso: new Date(serverTimeMs).toISOString(),
       timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    });
+  });
+
+  /**
+   * City coverage for the live maps: street/highway geometry plus the live
+   * provider count per profession.
+   */
+  app.get('/api/cities', (req, res) => {
+    const data = snapshot();
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      professions: data.professions,
+      cities: data.cities.map(({ units, ...city }) => ({
+        ...city,
+        unitCount: units.length,
+        liveByProfession: PROFESSIONS.map((profession) => ({
+          id: profession.id,
+          label: profession.label,
+          color: profession.color,
+          count: units.filter((unit) => unit.profession === profession.id).length,
+        })),
+      })),
+    });
+  });
+
+  app.get('/api/cities/:id', (req, res) => {
+    const city = citySnapshot(req.params.id);
+    if (!city) {
+      return res.status(404).json({ error: 'Unknown city', code: 'CITY_NOT_FOUND', cities: CITIES.map((entry) => entry.id) });
+    }
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ professions: PROFESSIONS, city });
+  });
+
+  app.get('/api/fleet', (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(snapshot());
+  });
+
+  /**
+   * Live stream for the city maps. One frame per second, each frame carrying
+   * every unit's position so dots move along the streets and highways.
+   */
+  app.get('/api/fleet/stream', (req, res) => {
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache, no-transform',
+      Connection: 'keep-alive',
+      'X-Accel-Buffering': 'no',
+    });
+
+    const send = (event, payload) => {
+      res.write(`event: ${event}\ndata: ${JSON.stringify(payload)}\n\n`);
+    };
+
+    send('fleet', snapshot());
+    const unsubscribe = subscribeFleet((data) => send('fleet', data));
+    const heartbeat = setInterval(() => res.write(': keep-alive\n\n'), 15000);
+    heartbeat.unref?.();
+
+    req.on('close', () => {
+      clearInterval(heartbeat);
+      unsubscribe();
     });
   });
 
