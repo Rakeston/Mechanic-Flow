@@ -3,9 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Mechanic-Flow — live city maps</title>
+    <meta name="theme-color" content="#ff7a1a" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mechanic-Flow" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title data-i18n="page.title.cities">Mechanic-Flow — live city maps</title>
     <meta
       name="description"
+      data-i18n-content="page.desc.cities"
       content="Live maps for every Mechanic-Flow city. Watch tow operators, mobile mechanics, tire techs and other professions move along city streets and highways."
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -17,10 +25,11 @@
           <span class="brand-mark" aria-hidden="true">MF</span>
           Mechanic-Flow
         </a>
-        <nav class="site-nav" aria-label="Main">
-          <a href="/">Website</a>
-          <a href="/app.html">Customer app</a>
-          <a href="/cities.html" aria-current="page">Live city maps</a>
+        <nav class="site-nav" aria-label="Main" data-i18n-aria="nav.main">
+          <a href="/" data-i18n="nav.website">Website</a>
+          <a href="/app.html" data-i18n="nav.customerApp">Customer app</a>
+          <a href="/cities.html" aria-current="page" data-i18n="nav.liveCityMaps">Live city maps</a>
+          <div class="lang-picker" data-lang-picker></div>
         </nav>
       </div>
     </header>
@@ -28,15 +37,15 @@
     <main>
       <section class="hero map-hero">
         <div class="wrap">
-          <p class="eyebrow">Live coverage</p>
-          <h1>Live maps in every city</h1>
-          <p class="lede">
+          <p class="eyebrow" data-i18n="map.eyebrow">Live coverage</p>
+          <h1 data-i18n="map.title">Live maps in every city</h1>
+          <p class="lede" data-i18n="map.ledeCities">
             Every dot is a working provider moving along real city streets and highways. Colours
             tell you the profession at a glance — tow operators, mobile mechanics, tire techs,
             locksmiths, auto electricians and fuel delivery.
           </p>
-          <div class="legend" id="legend" aria-label="Profession colours"></div>
-          <p class="stream-status" id="stream-status" role="status" aria-live="polite">
+          <div class="legend" id="legend" aria-label="Profession colours" data-i18n-aria="map.legendAria"></div>
+          <p class="stream-status" id="stream-status" role="status" aria-live="polite" data-i18n="map.connecting">
             Connecting to the live feed…
           </p>
         </div>
@@ -58,26 +67,26 @@
               Mechanic-Flow
             </a>
             <div class="copyright">
-              <strong>© 2026 Mechanic-Flow. All Rights Reserved.</strong>
-              <span>Mechanic-Flow and its original branding, website content, graphics, and proprietary software are protected by applicable intellectual property laws.</span>
-              <span>Unauthorized copying, reproduction, distribution, or commercial use of protected materials is prohibited.</span>
-              <span>Mechanic-Flow is a proprietary automotive service marketplace.</span>
+              <strong data-i18n="copy.line1">© 2026 Mechanic-Flow. All Rights Reserved.</strong>
+              <span data-i18n="copy.line2">Mechanic-Flow and its original branding, website content, graphics, and proprietary software are protected by applicable intellectual property laws.</span>
+              <span data-i18n="copy.line3">Unauthorized copying, reproduction, distribution, or commercial use of protected materials is prohibited.</span>
+              <span data-i18n="copy.line4">Mechanic-Flow is a proprietary automotive service marketplace.</span>
             </div>
           </div>
           <div>
-            <h4>Marketplace</h4>
+            <h4 data-i18n="foot.marketplace">Marketplace</h4>
             <ul>
-              <li><a href="/app.html">Book a service</a></li>
-              <li><a href="/app.html">Track your mechanic</a></li>
-              <li><a href="/cities.html">Live city maps</a></li>
+              <li><a href="/app.html" data-i18n="foot.book">Book a service</a></li>
+              <li><a href="/app.html" data-i18n="foot.track">Track your mechanic</a></li>
+              <li><a href="/cities.html" data-i18n="foot.liveMaps">Live city maps</a></li>
             </ul>
           </div>
           <div>
-            <h4>Payment policy</h4>
+            <h4 data-i18n="foot.policy">Payment policy</h4>
             <ul>
-              <li>Card payments settle the full total</li>
-              <li>Cash jobs require the 10% fee by card</li>
-              <li>No dispatch until the payment clears</li>
+              <li data-i18n="foot.cardSettles">Card payments settle the full total</li>
+              <li data-i18n="foot.cashRequires">Cash jobs require the 10% fee by card</li>
+              <li data-i18n="foot.noDispatch">No dispatch until the payment clears</li>
             </ul>
           </div>
         </div>
@@ -85,5 +94,6 @@
     </footer>
 
     <script type="module" src="/js/cities.js"></script>
+    <script type="module" src="/js/pwa.js"></script>
   </body>
 </html>

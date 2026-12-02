@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Mechanic-Flow">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9a3c"/>
+      <stop offset="1" stop-color="#ff5f1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#0b0f14"/>
+  <rect x="40" y="40" width="432" height="432" rx="72" fill="url(#g)"/>
+  <g fill="#0b0f14">
+    <path d="M150 330c0-14 11-25 25-25h30l26-52c5-10 15-16 26-16h48c11 0 21 6 26 16l26 52h30c14 0 25 11 25 25v34c0 9-7 16-16 16h-22c-7 0-13-5-15-12l-3-12H206l-3 12c-2 7-8 12-15 12h-22c-9 0-16-7-16-16z"/>
+    <circle cx="212" cy="330" r="22" fill="#0b0f14"/>
+    <circle cx="300" cy="330" r="22" fill="#0b0f14"/>
+    <rect x="212" y="330" width="88" height="10" rx="5" fill="#ff9a3c"/>
+  </g>
+  <g fill="#0b0f14" opacity="0.85">
+    <rect x="196" y="196" width="120" height="18" rx="9"/>
+  </g>
+</svg>

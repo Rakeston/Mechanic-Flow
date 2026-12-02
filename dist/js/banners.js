@@ -5,49 +5,19 @@
  * customer bidding plus the features that make it safe to start: posting a job
  * is free, no account is needed, and no card is taken until a bid is accepted.
  * After one full pass the section fades away and stays gone for the session.
+ * Copy comes from the language pack, so the rails re-render on a language switch.
  */
+import { t, onLanguageChange } from './i18n.js';
 
 const CARDS = [
-  {
-    accent: '#ff7a1a',
-    title: 'Bidding is live',
-    text: 'Post your job free and let tow operators, mobile mechanics and tyre techs bid for it.',
-  },
-  {
-    accent: '#4d9bff',
-    title: 'You choose the bid',
-    text: 'Compare price, ETA and rating side by side before you commit to anything.',
-  },
-  {
-    accent: '#38d39f',
-    title: 'No sign-up to look',
-    text: 'Browse services, live bids and estimates without creating an account.',
-  },
-  {
-    accent: '#a78bfa',
-    title: 'Nothing charged yet',
-    text: 'No card is taken until you accept a bid — and technicians bid at no cost either.',
-  },
-  {
-    accent: '#ffd166',
-    title: 'Help is on the way',
-    text: 'Accept a bid and a vetted technician heads straight to you, tracked live.',
-  },
-  {
-    accent: '#ff6b9d',
-    title: 'Live GPS + chat',
-    text: 'Watch the drive on the map and message your technician with accurate times.',
-  },
-  {
-    accent: '#ff7a1a',
-    title: 'Cash? 10% fee by card',
-    text: 'Cash jobs carry the mandatory 10% fee by card before dispatch — shown upfront.',
-  },
-  {
-    accent: '#4d9bff',
-    title: 'Every city covered',
-    text: 'Austin, Dallas, Houston, San Antonio and Phoenix, with live provider maps.',
-  },
+  { accent: '#ff7a1a', title: 'bn.1t', text: 'bn.1x' },
+  { accent: '#4d9bff', title: 'bn.2t', text: 'bn.2x' },
+  { accent: '#38d39f', title: 'bn.3t', text: 'bn.3x' },
+  { accent: '#a78bfa', title: 'bn.4t', text: 'bn.4x' },
+  { accent: '#ffd166', title: 'bn.5t', text: 'bn.5x' },
+  { accent: '#ff6b9d', title: 'bn.6t', text: 'bn.6x' },
+  { accent: '#ff7a1a', title: 'bn.7t', text: 'bn.7x' },
+  { accent: '#4d9bff', title: 'bn.8t', text: 'bn.8x' },
 ];
 
 const DISMISS_KEY = 'mf.reassurance.dismissed';
@@ -63,9 +33,9 @@ function cardNode(card) {
 
   const body = document.createElement('div');
   const title = document.createElement('strong');
-  title.textContent = card.title;
+  title.textContent = t(card.title);
   const text = document.createElement('span');
-  text.textContent = card.text;
+  text.textContent = t(card.text);
   body.append(title, text);
 
   node.append(dot, body);
@@ -86,8 +56,17 @@ export function mountReassuranceBanners({ section, downTrack, upTrack, dismissBu
   const bannerSection = section ?? document.querySelector('#reassurance');
   if (!bannerSection) return null;
 
-  fillTrack(downTrack ?? document.querySelector('#banner-track-down'));
-  fillTrack(upTrack ?? document.querySelector('#banner-track-up'));
+  const down = downTrack ?? document.querySelector('#banner-track-down');
+  const up = upTrack ?? document.querySelector('#banner-track-up');
+
+  fillTrack(down);
+  fillTrack(up);
+
+  // A language switch rewrites the rail copy in place.
+  onLanguageChange(() => {
+    fillTrack(down);
+    fillTrack(up);
+  });
 
   let dismissed = false;
   try {
