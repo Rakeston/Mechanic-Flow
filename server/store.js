@@ -7,6 +7,7 @@
  */
 import { randomUUID } from 'node:crypto';
 import { calculateQuote } from './pricing.js';
+import { CASH_FEE_POLICY, chargeCard, validateCard } from './payments.js';
 
 export const services = [
   {
@@ -150,7 +151,9 @@ export function createBooking(input = {}) {
 
   const booking = {
     id: `bk_${randomUUID().slice(0, 8)}`,
-    status: 'confirmed',
+    // Nothing is dispatched until the card payment (or the cash fee) is captured.
+    status: 'awaiting_payment',
+    payment: buildPaymentRecord(quote),
     serviceId: service.id,
     serviceName: service.name,
     serviceMinutes: service.minutes,
@@ -174,9 +177,74 @@ export function getBooking(id) {
   return bookings.get(id) ?? null;
 }
 
+/**
+ * Payment record for a booking. Cash customers owe the mandatory 10% fee by
+ * card up front; card customers owe the full total at booking.
+ */
+function buildPaymentRecord(quote) {
+  const isCash = quote.paymentMethod === 'cash';
+  return {
+    method: quote.paymentMethod,
+    status: 'unpaid',
+    currency: quote.currency,
+    subtotalCents: quote.subtotalCents,
+    feeCents: quote.cashFeeCents,
+    totalCents: quote.totalCents,
+    amountDueCents: isCash ? quote.cashFeeCents : quote.totalCents,
+    note: isCash
+      ? CASH_FEE_POLICY
+      : 'The full service total is charged to your credit or debit card at booking.',
+    cardBrand: null,
+    cardLast4: null,
+    paidAtMs: null,
+    paidAt: null,
+    receiptId: null,
+    processor: null,
+  };
+}
+
+/**
+ * Capture the card payment that unlocks dispatch.
+ * Repeating the call for an already-paid booking is idempotent.
+ */
+export function payBooking(bookingId, cardInput = {}) {
+  const booking = bookings.get(bookingId);
+  if (!booking) throw notFound('Booking not found');
+
+  if (booking.payment.status === 'paid') {
+    return { booking, payment: { ...booking.payment }, alreadyPaid: true };
+  }
+
+  const card = validateCard(cardInput);
+  const charge = chargeCard({
+    amountCents: booking.payment.amountDueCents,
+    card,
+    reference: booking.id,
+  });
+
+  booking.payment = {
+    ...booking.payment,
+    status: 'paid',
+    cardBrand: charge.brand,
+    cardLast4: charge.last4,
+    paidAtMs: charge.chargedAtMs,
+    paidAt: new Date(charge.chargedAtMs).toISOString(),
+    receiptId: charge.receiptId,
+    processor: charge.processor,
+  };
+  booking.status = 'confirmed';
+  booking.confirmedAtMs = charge.chargedAtMs;
+
+  return { booking, payment: { ...booking.payment }, alreadyPaid: false };
+}
+
 export function serializeBooking(booking) {
   if (!booking) return null;
-  return { ...booking, quote: { ...booking.quote, items: booking.quote.items.map((item) => ({ ...item })) } };
+  return {
+    ...booking,
+    payment: { ...booking.payment },
+    quote: { ...booking.quote, items: booking.quote.items.map((item) => ({ ...item })) },
+  };
 }
 
 function emit(session, event) {
@@ -208,6 +276,18 @@ export function getSession(id) {
 export function createSession(bookingId) {
   const booking = bookings.get(bookingId);
   if (!booking) throw notFound('Booking not found');
+
+  // Hard guard: a mechanic is never dispatched before the card payment clears.
+  if (booking.payment.status !== 'paid') {
+    const error = new Error(
+      booking.payment.method === 'cash'
+        ? `Pay the mandatory 10% cash handling fee by credit or debit card before the mechanic can be on the way (${(booking.payment.amountDueCents / 100).toFixed(2)} USD due).`
+        : `Complete the card payment before the mechanic can be on the way (${(booking.payment.amountDueCents / 100).toFixed(2)} USD due).`,
+    );
+    error.status = 402;
+    error.code = 'PAYMENT_REQUIRED';
+    throw error;
+  }
 
   const existing = findSessionByBooking(bookingId);
   if (existing) return existing;
