@@ -780,3 +780,9 @@ textarea:focus {
     min-height: 0;
   }
 }
+
+/* Copyright notice: one line per statement in the site and app footers. */
+.copyright span {
+  display: block;
+  margin-top: 0.35rem;
+}
