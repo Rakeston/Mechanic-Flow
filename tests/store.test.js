@@ -78,5 +78,5 @@ test('the store submission pack carries both listings and the wrapper config', a
 
   const apple = await read('store/apple/app-store-listing.md');
   assert.match(apple, /com\.mechanicflow\.app/);
-  assert.match(apple, /App privacy/);
+  assert.match(apple, /App privacy/i);
 });

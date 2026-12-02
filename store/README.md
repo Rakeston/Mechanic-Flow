@@ -39,7 +39,7 @@ created by a coding agent:
    (`npx cap add ios`), set the app id, then *Product → Archive* and upload to
    App Store Connect. Apple does not accept TWA/wrapper-only apps that add no
    native value, so expect to justify the native shell in the review notes.
-4. **Replace the placeholder URLs** — every `https://mechanic-flow.example`
+4. **Replace the placeholder URLs** — every `https://l1u4xebgwr.dev.onappjet.com`
    occurrence in this folder must become your production domain. The current
    hosted URL is a development endpoint and is not suitable for store review.
 5. **Screenshots** — capture on real devices: 6.7" and 6.1" iPhone, plus a 7"

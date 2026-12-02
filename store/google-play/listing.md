@@ -55,8 +55,8 @@ Questions? support@mechanic-flow.example
 | App category | Auto & Vehicles |
 | Tags | roadside assistance, mobile mechanic, towing |
 | Contact email | support@mechanic-flow.example |
-| Website | https://mechanic-flow.example |
-| Privacy policy | https://mechanic-flow.example/privacy.html |
+| Website | https://l1u4xebgwr.dev.onappjet.com |
+| Privacy policy | https://l1u4xebgwr.dev.onappjet.com/privacy.html |
 
 ## Data safety form answers
 
