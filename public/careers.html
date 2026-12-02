@@ -3,9 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Careers at Mechanic-Flow — hundreds of openings for tow operators and mobile mechanics</title>
+    <title data-i18n="page.title.careers">Careers at Mechanic-Flow — hundreds of openings for tow operators and mobile mechanics</title>
     <meta
       name="description"
+      data-i18n-content="page.desc.careers"
       content="Join Mechanic-Flow. Hundreds of openings for tow operators and mobile mechanics across Austin, Dallas, Houston, San Antonio and Phoenix. Free to apply, no dispatch fees."
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -18,12 +19,13 @@
           <span class="brand-mark" aria-hidden="true">MF</span>
           Mechanic-Flow
         </a>
-        <nav class="site-nav" aria-label="Main">
-          <a href="/">Website</a>
-          <a href="/#live-maps">Live maps</a>
-          <a href="/#bidding">Bidding</a>
-          <a href="/app">Customer app</a>
-          <a class="btn btn-primary" href="#roles">See openings</a>
+        <nav class="site-nav" aria-label="Main" data-i18n-aria="nav.main">
+          <a href="/" data-i18n="nav.website">Website</a>
+          <a href="/#live-maps" data-i18n="nav.liveMaps">Live maps</a>
+          <a href="/#bidding" data-i18n="nav.bidding">Bidding</a>
+          <a href="/app" data-i18n="nav.customerApp">Customer app</a>
+          <div class="lang-picker" data-lang-picker></div>
+          <a class="btn btn-primary" href="#roles" data-i18n="nav.seeOpenings">See openings</a>
         </nav>
       </div>
     </header>
@@ -31,64 +33,68 @@
     <main class="wrap">
       <section class="hero careers-hero">
         <div>
-          <p class="eyebrow">Careers · hiring across five cities</p>
-          <h1>Work when you want. Get paid the same day.</h1>
-          <p class="lede">
+          <p class="eyebrow" data-i18n="car.eyebrow">Careers · hiring across five cities</p>
+          <h1 data-i18n="car.h1">Work when you want. Get paid the same day.</h1>
+          <p class="lede" data-i18n="car.lede">
             Mechanic-Flow is hiring tow operators and mobile mechanics at scale — not a token listing.
             Every opening below is live, broken down by city, and free to apply for. No dispatch fees,
             no franchise costs, no sign-up charges.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#roles">Browse the openings</a>
-            <a class="btn btn-ghost" href="#how-hiring-works">How hiring works</a>
+            <a class="btn btn-primary" href="#roles" data-i18n="car.browse">Browse the openings</a>
+            <a class="btn btn-ghost" href="#how-hiring-works" data-i18n="car.how">How hiring works</a>
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Open roles summary">
-          <p class="eyebrow" style="margin-bottom: 0.4rem">Open right now</p>
+        <aside class="hero-card" aria-label="Open roles summary" data-i18n-aria="car.summaryAria">
+          <p class="eyebrow" style="margin-bottom: 0.4rem" data-i18n="car.openNow">Open right now</p>
           <p class="career-total" id="career-total">—</p>
-          <p class="hint" id="career-total-note">Loading live opening counts…</p>
+          <p class="hint" id="career-total-note" data-i18n="car.loadingCounts">Loading live opening counts…</p>
           <div class="career-total-split" id="career-total-split"></div>
-          <p class="hint">Updated <span id="career-updated">weekly</span>. Applying costs nothing.</p>
+          <p class="hint">
+            <span data-i18n="car.updated">Updated</span>
+            <span id="career-updated" data-i18n="car.weekly">weekly</span>.
+            <span data-i18n="car.applyFree">Applying costs nothing.</span>
+          </p>
         </aside>
       </section>
 
       <section id="roles">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Two trades, hundreds of seats</p>
-            <h2>Open roles</h2>
+            <p class="eyebrow" data-i18n="car.rolesEyebrow">Two trades, hundreds of seats</p>
+            <h2 data-i18n="car.rolesTitle">Open roles</h2>
           </div>
-          <p>Each role is hiring across every covered city. Counts update with the live openings feed.</p>
+          <p data-i18n="car.rolesLede">Each role is hiring across every covered city. Counts update with the live openings feed.</p>
         </div>
         <div class="career-grid" id="career-grid" aria-live="polite">
-          <p class="hint">Loading openings…</p>
+          <p class="hint" data-i18n="car.loadingRoles">Loading openings…</p>
         </div>
       </section>
 
       <section id="how-hiring-works">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Hiring process</p>
-            <h2>From application to first job in four steps</h2>
+            <p class="eyebrow" data-i18n="car.hiringEyebrow">Hiring process</p>
+            <h2 data-i18n="car.hiringTitle">From application to first job in four steps</h2>
           </div>
         </div>
         <div class="steps">
           <article class="step">
-            <h3>Apply free</h3>
-            <p>Send your details for a city and role. No application fee, no sign-up charge.</p>
+            <h3 data-i18n="car.s1t">Apply free</h3>
+            <p data-i18n="car.s1x">Send your details for a city and role. No application fee, no sign-up charge.</p>
           </article>
           <article class="step">
-            <h3>Verify credentials</h3>
-            <p>We check your licence, insurance and trade experience — usually within two business days.</p>
+            <h3 data-i18n="car.s2t">Verify credentials</h3>
+            <p data-i18n="car.s2x">We check your licence, insurance and trade experience — usually within two business days.</p>
           </article>
           <article class="step">
-            <h3>Set your terms</h3>
-            <p>Choose your hours, coverage radius and the minimum payout you will accept.</p>
+            <h3 data-i18n="car.s3t">Set your terms</h3>
+            <p data-i18n="car.s3x">Choose your hours, coverage radius and the minimum payout you will accept.</p>
           </article>
           <article class="step">
-            <h3>Start bidding</h3>
-            <p>Live jobs appear in the app with the payout shown before you accept anything.</p>
+            <h3 data-i18n="car.s4t">Start bidding</h3>
+            <p data-i18n="car.s4x">Live jobs appear in the app with the payout shown before you accept anything.</p>
           </article>
         </div>
       </section>
@@ -103,21 +109,21 @@
               Mechanic-Flow
             </a>
             <div class="copyright">
-              <strong>© 2026 Mechanic-Flow. All Rights Reserved.</strong>
-              <span>Mechanic-Flow and its original branding, website content, graphics, and proprietary software are protected by applicable intellectual property laws.</span>
-              <span>Unauthorized copying, reproduction, distribution, or commercial use of protected materials is prohibited.</span>
-              <span>Mechanic-Flow is a proprietary automotive service marketplace.</span>
+              <strong data-i18n="copy.line1">© 2026 Mechanic-Flow. All Rights Reserved.</strong>
+              <span data-i18n="copy.line2">Mechanic-Flow and its original branding, website content, graphics, and proprietary software are protected by applicable intellectual property laws.</span>
+              <span data-i18n="copy.line3">Unauthorized copying, reproduction, distribution, or commercial use of protected materials is prohibited.</span>
+              <span data-i18n="copy.line4">Mechanic-Flow is a proprietary automotive service marketplace.</span>
             </div>
           </div>
           <div>
-            <nav class="footer-links" aria-label="Footer">
-              <a href="/">Website</a>
-              <a href="/#bidding">Customer bidding</a>
-              <a href="/app">Customer app</a>
-              <a href="/#live-maps">Live maps</a>
-              <button type="button" class="link-button" data-terms-open>Terms &amp; Agreements</button>
+            <nav class="footer-links" aria-label="Footer" data-i18n-aria="nav.footer">
+              <a href="/" data-i18n="nav.website">Website</a>
+              <a href="/#bidding" data-i18n="foot.bidding">Customer bidding</a>
+              <a href="/app" data-i18n="foot.customerApp">Customer app</a>
+              <a href="/#live-maps" data-i18n="nav.liveMaps">Live maps</a>
+              <button type="button" class="link-button" data-terms-open data-i18n="foot.terms">Terms &amp; Agreements</button>
             </nav>
-            <p class="footer-note">
+            <p class="footer-note" data-i18n="foot.careersNote">
               Mechanic-Flow never charges technicians to bid, and never charges customers to post a job.
             </p>
           </div>
