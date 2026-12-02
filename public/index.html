@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mechanic-Flow — Mobile mechanics, live tracking and upfront pricing</title>
+    <meta
+      name="description"
+      content="Mechanic-Flow is a proprietary automotive service marketplace. Book a certified mobile mechanic, track the drive in real time and chat while they are on the way."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff7a1a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%2312161d'%3EMF%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">MF</span>
+          Mechanic-Flow
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#payments">Payments</a>
+          <a class="btn btn-primary" href="/app">Open the app</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Certified mobile mechanics</p>
+          <h1>Your mechanic comes to you — and you watch every minute.</h1>
+          <p class="lede">
+            Book a vetted mechanic for your driveway, track their GPS position live and chat in the
+            app while they drive. Prices are confirmed before a single tool comes out of the van.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/app">Book a service</a>
+            <a class="btn btn-ghost" href="#payments">Cash payment policy</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Example cash quote">
+          <div class="section-head" style="margin-bottom: 0.6rem">
+            <h3 style="margin: 0">Example: brake pads, paid in cash</h3>
+            <span class="pill">10% fee applies</span>
+          </div>
+          <div class="fee-row"><span>Brake Pad Replacement</span><strong>$189.50</strong></div>
+          <div class="fee-row fee">
+            <span>Cash handling fee (mandatory 10%)</span><strong>$18.95</strong>
+          </div>
+          <div class="fee-row total"><span>Charged to your card now</span><strong>$18.95</strong></div>
+          <p class="hint">
+            The 10% fee is charged to a credit or debit card before dispatch. The remaining $189.50
+            is paid in cash to the mechanic on completion.
+          </p>
+        </aside>
+      </section>
+
+      <section id="services">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Marketplace</p>
+            <h2>Services booked through Mechanic-Flow</h2>
+          </div>
+          <p>Every price below is the cash price. Card payments show the same subtotal with no fee.</p>
+        </div>
+        <div class="grid grid-services" id="service-grid" aria-live="polite">
+          <p class="hint">Loading services…</p>
+        </div>
+      </section>
+
+      <section id="how-it-works">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2>From booking to driveway in four steps</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <h3>Choose the job</h3>
+            <p>Pick a service and see the fixed price before you commit.</p>
+          </article>
+          <article class="step">
+            <h3>Confirm payment</h3>
+            <p>Pay by card, or pay the mandatory 10% cash fee by card to lock in a cash job.</p>
+          </article>
+          <article class="step">
+            <h3>Watch the drive</h3>
+            <p>Live GPS tracking with an ETA, plus a chat box that shows accurate server times.</p>
+          </article>
+          <article class="step">
+            <h3>Get it fixed</h3>
+            <p>The mechanic completes the work and hands over a digital service record.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="payments">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Payments</p>
+            <h2>Cash jobs carry a mandatory 10% fee</h2>
+          </div>
+        </div>
+        <div class="notice">
+          <strong>Cash payment policy.</strong> Customers who pay in cash must pay a mandatory 10%
+          handling fee with a credit or debit card before the technician can be en route. The fee is
+          10% of the service subtotal, it is calculated by Mechanic-Flow on the server, and it cannot
+          be waived or paid in cash. The remaining balance is paid in cash to the mechanic.
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="/" style="margin-bottom: 0.8rem">
+              <span class="brand-mark" aria-hidden="true">MF</span>
+              Mechanic-Flow
+            </a>
+            <p class="copyright">
+              <strong>© 2026 Mechanic-Flow. All Rights Reserved.</strong>
+              Mechanic-Flow and its original branding, website content, graphics, and proprietary
+              software are protected by applicable intellectual property laws.<br />
+              Unauthorized copying, reproduction, distribution, or commercial use of protected
+              materials is prohibited.<br />
+              Mechanic-Flow is a proprietary automotive service marketplace.
+            </p>
+          </div>
+          <div>
+            <nav class="footer-links" aria-label="Footer">
+              <a href="/app">Customer app</a>
+              <a href="#services">Services</a>
+              <a href="#payments">Cash payment policy</a>
+              <a href="#how-it-works">How it works</a>
+            </nav>
+            <p class="footer-note">
+              Prices in USD. Card payments are processed at booking. Cash handling fees are
+              non-refundable once a mechanic is dispatched.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/site.js"></script>
+  </body>
+</html>
