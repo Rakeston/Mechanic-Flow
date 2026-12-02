@@ -6,6 +6,8 @@
  * each provider dot is created once and then repositioned as frames arrive, so
  * the dots glide along streets and highways instead of being rebuilt.
  */
+import { hasKey, t } from './i18n.js';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const MAP_W = 520;
 const MAP_H = 320;
@@ -89,7 +91,7 @@ export function mountLiveMaps({ grid, legend, status, compact = false }) {
     const sub = document.createElement('p');
     sub.className = 'city-sub';
     const highways = city.ways.filter((way) => way.kind === 'highway').length;
-    sub.textContent = `${highways} highways · ${city.ways.length} corridors`;
+    sub.textContent = t('map.highways', { highways, corridors: city.ways.length });
 
     title.append(heading, sub);
 
@@ -97,7 +99,7 @@ export function mountLiveMaps({ grid, legend, status, compact = false }) {
     live.className = 'live-pill';
     const pulse = document.createElement('span');
     pulse.className = 'pulse';
-    live.append(pulse, document.createTextNode('Live'));
+    live.append(pulse, document.createTextNode(t('map.live')));
 
     head.append(title, live);
 
@@ -229,13 +231,17 @@ export function mountLiveMaps({ grid, legend, status, compact = false }) {
           swatch.style.background = profession.color;
           item.append(
             swatch,
-            document.createTextNode(`${tally.get(profession.id)} ${profession.label}`),
+            document.createTextNode(
+              `${tally.get(profession.id)} ${
+                hasKey(`prof.${profession.id}`) ? t(`prof.${profession.id}`) : profession.label
+              }`,
+            ),
           );
           return item;
         }),
     );
 
-    view.clock.textContent = `${cityTime(serverTimeMs, view.timeZone)} local`;
+    view.clock.textContent = t('map.localTime', { time: cityTime(serverTimeMs, view.timeZone) });
   }
 
   function renderFrame(frame) {
@@ -251,7 +257,7 @@ export function mountLiveMaps({ grid, legend, status, compact = false }) {
 
     const total = frame.cities.reduce((sum, city) => sum + city.units.length, 0);
     if (status) {
-      status.textContent = `${total} providers live across ${frame.cities.length} cities · updated just now`;
+      status.textContent = t('map.status', { total, cities: frame.cities.length });
     }
     document.body.dataset.live = 'true';
   }
@@ -267,11 +273,11 @@ export function mountLiveMaps({ grid, legend, status, compact = false }) {
   });
 
   source.addEventListener('error', () => {
-    if (status) status.textContent = 'Live feed interrupted — reconnecting…';
+    if (status) status.textContent = t('map.reconnect');
   });
 
   source.addEventListener('open', () => {
-    if (state.frames && status) status.textContent = 'Live feed restored.';
+    if (state.frames && status) status.textContent = t('map.restored');
   });
 
   return { source, state };

@@ -1,6 +1,6 @@
 {
   "packageId": "com.mechanicflow.app",
-  "host": "mechanic-flow.example",
+  "host": "l1u4xebgwr.dev.onappjet.com",
   "name": "Mechanic-Flow",
   "launcherName": "Mechanic-Flow",
   "display": "standalone",
@@ -10,8 +10,8 @@
   "navigationColorDark": "#0b0f14",
   "backgroundColor": "#0b0f14",
   "startUrl": "/?source=twa",
-  "iconUrl": "https://mechanic-flow.example/icons/icon-512.png",
-  "maskableIconUrl": "https://mechanic-flow.example/icons/icon-maskable-512.png",
+  "iconUrl": "https://l1u4xebgwr.dev.onappjet.com/icons/icon-512.png",
+  "maskableIconUrl": "https://l1u4xebgwr.dev.onappjet.com/icons/icon-maskable-512.png",
   "appVersionName": "1.0.0",
   "appVersionCode": 1,
   "shortcuts": [
@@ -29,7 +29,7 @@
     }
   ],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://mechanic-flow.example/manifest.webmanifest",
+  "webManifestUrl": "https://l1u4xebgwr.dev.onappjet.com/manifest.webmanifest",
   "fallbackType": "customtabs",
   "features": {
     "locationDelegation": {

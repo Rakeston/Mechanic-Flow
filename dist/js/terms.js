@@ -6,6 +6,8 @@
  * third-party builder branding or boilerplate.
  */
 
+import { t } from './i18n.js';
+
 const LAST_UPDATED = '5 January 2026';
 
 const SECTIONS = [
@@ -110,19 +112,19 @@ function buildDialog() {
 
   const heading = document.createElement('h2');
   heading.id = 'terms-title';
-  heading.textContent = 'Terms & Agreements';
+  heading.textContent = t('terms.title');
 
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'terms-close';
-  close.setAttribute('aria-label', 'Close terms and agreements');
+  close.setAttribute('aria-label', t('terms.close'));
   close.textContent = '×';
 
   head.append(heading, close);
 
   const meta = document.createElement('p');
   meta.className = 'terms-meta';
-  meta.textContent = `Mechanic-Flow · Last updated ${LAST_UPDATED}`;
+  meta.textContent = t('terms.updated', { date: LAST_UPDATED });
 
   const body = document.createElement('div');
   body.className = 'terms-body';
