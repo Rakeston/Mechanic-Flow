@@ -118,6 +118,14 @@ export default {
   'map.unit': '{label} · {way} · {speed} mph',
   'map.live': 'Live',
   'map.highways': '{highways} highways · {corridors} corridors',
+
+  // ---------------------------------------------------- professions (legend)
+  'prof.mechanic': 'Mobile mechanic',
+  'prof.tow': 'Tow operator',
+  'prof.tire': 'Tire tech',
+  'prof.locksmith': 'Locksmith',
+  'prof.electric': 'Auto electrician',
+  'prof.fuel': 'Fuel delivery',
   'map.count': '{count} {label}',
 
   // ------------------------------------------------------------ services

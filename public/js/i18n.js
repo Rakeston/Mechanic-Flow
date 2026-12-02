@@ -12,16 +12,15 @@
  * and <html dir>, so right-to-left languages lay the whole page out mirrored.
  */
 import en from '../i18n/en.js';
+import es from '../i18n/es.js';
+import fr from '../i18n/fr.js';
+import ar from '../i18n/ar.js';
 
 export const LANGUAGES = [
   { code: 'en', label: 'English', dir: 'ltr' },
   { code: 'es', label: 'Español', dir: 'ltr' },
   { code: 'fr', label: 'Français', dir: 'ltr' },
-  { code: 'de', label: 'Deutsch', dir: 'ltr' },
-  { code: 'pt', label: 'Português', dir: 'ltr' },
   { code: 'ar', label: 'العربية', dir: 'rtl' },
-  { code: 'zh', label: '中文', dir: 'ltr' },
-  { code: 'ja', label: '日本語', dir: 'ltr' },
 ];
 
 const STORAGE_KEY = 'mechanic-flow.language';
@@ -39,7 +38,7 @@ const INTL_LOCALES = {
   ja: 'ja-JP',
 };
 
-const dictionaries = { en };
+const dictionaries = { en, es, fr, ar };
 const listeners = new Set();
 let current = DEFAULT_LANGUAGE;
 
