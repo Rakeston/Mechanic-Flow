@@ -1,0 +1,18 @@
+{
+  "_instructions": [
+    "Publish this file at https://<your-domain>/.well-known/assetlinks.json",
+    "Replace every REPLACE_WITH_* value before publishing.",
+    "sha256_cert_fingerprints: copy from Play Console -> Release -> Setup -> App signing.",
+    "Without this file the Play app opens with a browser address bar instead of full screen."
+  ],
+  "assetlinks": [
+    {
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.mechanicflow.app",
+        "sha256_cert_fingerprints": ["REPLACE_WITH_PLAY_APP_SIGNING_SHA256_FINGERPRINT"]
+      }
+    }
+  ]
+}

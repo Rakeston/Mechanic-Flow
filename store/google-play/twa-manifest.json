@@ -1,0 +1,52 @@
+{
+  "packageId": "com.mechanicflow.app",
+  "host": "mechanic-flow.example",
+  "name": "Mechanic-Flow",
+  "launcherName": "Mechanic-Flow",
+  "display": "standalone",
+  "themeColor": "#ff7a1a",
+  "themeColorDark": "#0b0f14",
+  "navigationColor": "#0b0f14",
+  "navigationColorDark": "#0b0f14",
+  "backgroundColor": "#0b0f14",
+  "startUrl": "/?source=twa",
+  "iconUrl": "https://mechanic-flow.example/icons/icon-512.png",
+  "maskableIconUrl": "https://mechanic-flow.example/icons/icon-maskable-512.png",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Book a service",
+      "shortName": "Book",
+      "url": "/app.html?source=twa",
+      "chosenIconUrl": "https://mechanic-flow.example/icons/icon-192.png"
+    },
+    {
+      "name": "Live city maps",
+      "shortName": "Live maps",
+      "url": "/cities.html?source=twa",
+      "chosenIconUrl": "https://mechanic-flow.example/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://mechanic-flow.example/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": true
+    },
+    "playBilling": {
+      "enabled": false
+    }
+  },
+  "enableNotifications": false,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://mechanic-flow.example/",
+  "minSdkVersion": 21,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "appVersion": "1.0.0"
+}
