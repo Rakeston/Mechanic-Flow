@@ -24,9 +24,9 @@ async function call(path, { method = 'GET', body } = {}) {
 }
 
 before(async () => {
-  server = createApp().listen(0, '127.0.0.1');
+  server = createApp().listen(0, '0.0.0.0');
   await new Promise((resolve) => server.once('listening', resolve));
-  baseUrl = `http://127.0.0.1:${server.address().port}`;
+  baseUrl = `http://localhost:${server.address().port}`;
 });
 
 after(() => {
