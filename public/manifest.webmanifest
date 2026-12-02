@@ -1,0 +1,41 @@
+{
+  "name": "Mechanic-Flow — mobile mechanics, live tracking",
+  "short_name": "Mechanic-Flow",
+  "description": "Book a vetted mobile mechanic or tow operator, pay securely, then follow the drive with live GPS tracking and chat.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0b0f14",
+  "theme_color": "#ff7a1a",
+  "lang": "en",
+  "dir": "auto",
+  "categories": ["automotive", "travel", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book a service",
+      "short_name": "Book",
+      "url": "/app.html",
+      "description": "Book a mobile mechanic and pay securely"
+    },
+    {
+      "name": "Live city maps",
+      "short_name": "Maps",
+      "url": "/cities.html",
+      "description": "Watch providers moving along city streets"
+    },
+    {
+      "name": "Careers",
+      "short_name": "Careers",
+      "url": "/careers.html",
+      "description": "Hundreds of openings for tow operators and mobile mechanics"
+    }
+  ]
+}
