@@ -6,12 +6,14 @@ import {
   getSession,
   listServices,
   mechanics,
+  payBooking,
   quoteService,
   serializeBooking,
   serializeSession,
   subscribe,
   CUSTOMER_LOCATION,
 } from './store.js';
+import { CASH_FEE_POLICY } from './payments.js';
 import { startSimulation, stopSimulation } from './tracking.js';
 
 function handle(handler) {
@@ -44,7 +46,7 @@ export function registerRoutes(app) {
   });
 
   app.get('/api/services', (req, res) => {
-    res.json({ services: listServices(), currency: 'USD', cashFeeRate: 0.1 });
+    res.json({ services: listServices(), currency: 'USD', cashFeeRate: 0.1, cashFeePolicy: CASH_FEE_POLICY });
   });
 
   app.get('/api/mechanics', (req, res) => {
@@ -76,6 +78,20 @@ export function registerRoutes(app) {
       const booking = getBooking(req.params.id);
       if (!booking) return res.status(404).json({ error: 'Booking not found' });
       res.json({ booking: serializeBooking(booking) });
+    }),
+  );
+
+  app.post(
+    '/api/bookings/:id/payment',
+    handle((req, res) => {
+      // Card details are validated and reduced to brand + last four; nothing sensitive is stored.
+      const result = payBooking(req.params.id, req.body ?? {});
+      res.status(result.alreadyPaid ? 200 : 201).json({
+        booking: serializeBooking(result.booking),
+        payment: result.payment,
+        alreadyPaid: result.alreadyPaid,
+        serverTimeMs: Date.now(),
+      });
     }),
   );
 
