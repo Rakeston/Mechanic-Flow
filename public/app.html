@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mechanic-Flow app — book, pay and track your mechanic</title>
+    <meta
+      name="description"
+      content="Book a mobile mechanic, pay securely by card, then follow the drive with live GPS tracking and chat."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff7a1a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%2312161d'%3EMF%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">MF</span>
+          Mechanic-Flow
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/">Website</a>
+          <a href="#payments-note">Cash payment policy</a>
+          <span class="pill" id="dispatch-pill">Payment required</span>
+        </nav>
+      </div>
+    </header>
+
+    <main class="app-main wrap">
+      <div class="app-grid">
+        <div style="display: grid; gap: 1.2rem">
+          <section class="panel" id="booking-panel">
+            <header>
+              <h2>1 · Book a service</h2>
+              <span class="pill" id="quote-pill">Upfront price</span>
+            </header>
+
+            <form id="booking-form" novalidate>
+              <div class="field">
+                <label for="service">Service</label>
+                <select id="service" required></select>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="vehicle">Vehicle</label>
+                  <input id="vehicle" type="text" placeholder="2018 Toyota Corolla" autocomplete="off" required />
+                </div>
+                <div class="field">
+                  <label for="customer">Your name</label>
+                  <input id="customer" type="text" placeholder="Jordan Blake" autocomplete="name" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="address">Service address</label>
+                <input id="address" type="text" placeholder="1100 Barton Springs Rd, Austin, TX" autocomplete="street-address" />
+              </div>
+
+              <div class="methods" role="radiogroup" aria-label="Payment method">
+                <label class="method selected" id="method-card">
+                  <input type="radio" name="paymentMethod" value="card" checked />
+                  <span><strong>Card</strong><small>Full total charged now</small></span>
+                </label>
+                <label class="method" id="method-cash">
+                  <input type="radio" name="paymentMethod" value="cash" />
+                  <span><strong>Cash</strong><small>Mandatory 10% fee by card</small></span>
+                </label>
+              </div>
+
+              <div class="quote" id="quote" aria-live="polite">Calculating…</div>
+
+              <button class="btn btn-primary" id="book-btn" type="submit">Continue to payment</button>
+              <p class="hint">
+                No mechanic is dispatched until the card payment is captured. Cash customers must pay
+                the mandatory 10% fee by credit or debit card first.
+              </p>
+              <div class="alert alert-error" id="booking-error" hidden></div>
+            </form>
+          </section>
+
+          <section class="panel" id="payment-panel" hidden>
+            <header>
+              <h2>2 · Pay by card</h2>
+              <span class="pill" id="payment-pill">—</span>
+            </header>
+
+            <div class="notice" id="payment-notice" style="margin-bottom: 1rem"></div>
+
+            <form id="payment-form" novalidate>
+              <div class="field">
+                <label for="card-name">Name on card</label>
+                <input id="card-name" type="text" autocomplete="cc-name" placeholder="JORDAN BLAKE" required />
+              </div>
+              <div class="field">
+                <label for="card-number">Card number</label>
+                <input
+                  id="card-number"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="cc-number"
+                  placeholder="4242 4242 4242 4242"
+                  maxlength="23"
+                  required
+                />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="card-exp-month">Expiry</label>
+                  <div class="field-row" style="gap: 0.4rem">
+                    <input id="card-exp-month" type="text" inputmode="numeric" placeholder="MM" maxlength="2" autocomplete="cc-exp-month" required />
+                    <input id="card-exp-year" type="text" inputmode="numeric" placeholder="YY" maxlength="4" autocomplete="cc-exp-year" required />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="card-cvc">CVC</label>
+                  <input id="card-cvc" type="text" inputmode="numeric" placeholder="123" maxlength="4" autocomplete="cc-csc" required />
+                </div>
+              </div>
+
+              <button class="btn btn-primary" id="pay-btn" type="submit">Pay by card</button>
+              <p class="hint">
+                Sandbox processor — use test card 4242 4242 4242 4242 with any future expiry and any
+                CVC. No real charge is made. Card numbers are never stored; only the brand and last
+                four digits are kept.
+              </p>
+              <div class="alert alert-error" id="payment-error" hidden></div>
+              <div class="receipt" id="receipt" hidden></div>
+            </form>
+          </section>
+        </div>
+
+        <section class="panel chat-panel" id="tracking-panel">
+          <header>
+            <div>
+              <h2>3 · Live tracking &amp; chat</h2>
+              <div class="status-line"><span id="tracking-status">Waiting for payment</span></div>
+            </div>
+            <div class="clock-status">
+              <span class="dot warn" id="clock-dot"></span>
+              <span id="clock-text">Syncing server clock…</span>
+            </div>
+          </header>
+
+          <div class="notice" id="tracking-locked">
+            A mechanic cannot be en route until the card payment is captured. Cash customers must pay
+            the mandatory 10% fee by credit or debit card first.
+          </div>
+
+          <div id="tracking-body" hidden>
+            <div class="map-shell">
+              <svg id="map" viewBox="0 0 400 260" role="img" aria-label="Live mechanic location map">
+                <defs>
+                  <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1b2634" stroke-width="1" />
+                  </pattern>
+                </defs>
+                <rect width="400" height="260" fill="#0b1119" />
+                <rect width="400" height="260" fill="url(#map-grid)" />
+                <polyline id="route-line" fill="none" stroke="#33445c" stroke-width="3" stroke-dasharray="7 6" />
+                <polyline id="trail-line" fill="none" stroke="#ff7a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <circle id="customer-pin" r="6" fill="#38d39f" />
+                <circle id="mechanic-halo" r="13" fill="rgba(255, 122, 26, 0.22)" />
+                <circle id="mechanic-pin" r="6" fill="#ff7a1a" />
+                <text id="mechanic-label" fill="#ffd9be" font-size="10" font-family="inherit"></text>
+              </svg>
+              <div class="map-badge" id="gps-freshness">GPS waiting…</div>
+            </div>
+
+            <div class="eta-row">
+              <span>ETA <strong id="eta">—</strong></span>
+              <span>Progress <strong id="progress">0%</strong></span>
+              <span>Mechanic <strong id="mechanic-name">—</strong></span>
+            </div>
+
+            <div class="messages" id="messages" aria-live="polite"></div>
+            <div class="alert alert-error" id="chat-error" hidden></div>
+
+            <form class="chat-form" id="chat-form">
+              <select id="chat-role" aria-label="Send message as">
+                <option value="customer">Customer</option>
+                <option value="mechanic">Mechanic</option>
+              </select>
+              <input
+                id="chat-text"
+                type="text"
+                placeholder="Message your mechanic…"
+                maxlength="500"
+                autocomplete="off"
+                required
+              />
+              <button class="btn btn-primary" type="submit">Send</button>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <section id="payments-note" style="padding-bottom: 0">
+        <div class="notice">
+          <strong>Cash payment policy.</strong> Customers who pay in cash must pay a mandatory 10%
+          handling fee with a credit or debit card before the technician can be en route. The fee is
+          10% of the service subtotal, calculated by Mechanic-Flow on the server, and it cannot be
+          waived or paid in cash. The remaining balance is paid in cash to the mechanic.
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="/" style="margin-bottom: 0.8rem">
+              <span class="brand-mark" aria-hidden="true">MF</span>
+              Mechanic-Flow
+            </a>
+            <p class="copyright">
+              <strong>© 2026 Mechanic-Flow. All Rights Reserved.</strong>
+              Mechanic-Flow and its original branding, website content, graphics, and proprietary
+              software are protected by applicable intellectual property laws.<br />
+              Unauthorized copying, reproduction, distribution, or commercial use of protected
+              materials is prohibited.<br />
+              Mechanic-Flow is a proprietary automotive service marketplace.
+            </p>
+          </div>
+          <div>
+            <nav class="footer-links" aria-label="Footer">
+              <a href="/">Website</a>
+              <a href="#payments-note">Cash payment policy</a>
+              <a href="/app">Customer app</a>
+            </nav>
+            <p class="footer-note">
+              Chat and GPS timestamps come from the Mechanic-Flow server clock and are shown in your
+              device's timezone.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
