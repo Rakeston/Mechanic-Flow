@@ -80,3 +80,48 @@ test('the store submission pack carries both listings and the wrapper config', a
   assert.match(apple, /com\.mechanicflow\.app/);
   assert.match(apple, /App privacy/i);
 });
+
+test('the store pack targets the production domain, not a preview host', async () => {
+  const twa = JSON.parse(await read('store/google-play/twa-manifest.json'));
+
+  assert.equal(twa.host, 'mechanic-flow.com');
+  assert.equal(twa.webManifestUrl, 'https://mechanic-flow.com/manifest.webmanifest');
+  assert.equal(twa.fullScopeUrl, 'https://mechanic-flow.com/');
+  assert.equal(twa.iconUrl, 'https://mechanic-flow.com/icons/icon-512.png');
+  assert.equal(twa.maskableIconUrl, 'https://mechanic-flow.com/icons/icon-maskable-512.png');
+
+  // The wrapper must wear the merged brand, not the superseded palette.
+  assert.equal(twa.themeColor, '#f4603a');
+  assert.equal(twa.backgroundColor, '#161413');
+
+  for (const file of [
+    'store/README.md',
+    'store/google-play/listing.md',
+    'store/google-play/twa-manifest.json',
+    'store/apple/app-store-listing.md',
+  ]) {
+    const text = await read(file);
+    assert.doesNotMatch(text, /onappjet/i, `${file} still points at a preview host`);
+    assert.match(text, /mechanic-flow\.com/, `${file} needs the production domain`);
+  }
+});
+
+test('no served page or script is hard-wired to a preview hostname', async () => {
+  const served = [
+    'public/index.html',
+    'public/app.html',
+    'public/careers.html',
+    'public/cities.html',
+    'public/privacy.html',
+    'public/manifest.webmanifest',
+    'public/sw.js',
+    'public/js/pwa.js',
+    'public/js/api.js',
+  ];
+
+  for (const file of served) {
+    const text = await read(file);
+    assert.doesNotMatch(text, /onappjet/i, `${file} hard-codes the preview host`);
+    assert.doesNotMatch(text, /https?:\/\/localhost/i, `${file} hard-codes localhost`);
+  }
+});

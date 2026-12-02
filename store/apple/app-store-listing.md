@@ -57,9 +57,9 @@ Mechanic-Flow is a proprietary automotive service marketplace.
 
 | Field | Value |
 | --- | --- |
-| Support URL | `https://l1u4xebgwr.dev.onappjet.com/` |
-| Marketing URL | `https://l1u4xebgwr.dev.onappjet.com/` |
-| Privacy policy URL | `https://l1u4xebgwr.dev.onappjet.com/privacy.html` |
+| Support URL | `https://mechanic-flow.com/` |
+| Marketing URL | `https://mechanic-flow.com/` |
+| Privacy policy URL | `https://mechanic-flow.com/privacy.html` |
 
 ## App Privacy answers (App Store Connect)
 

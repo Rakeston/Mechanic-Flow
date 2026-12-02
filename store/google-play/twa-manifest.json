@@ -1,17 +1,17 @@
 {
   "packageId": "com.mechanicflow.app",
-  "host": "l1u4xebgwr.dev.onappjet.com",
+  "host": "mechanic-flow.com",
   "name": "Mechanic-Flow",
   "launcherName": "Mechanic-Flow",
   "display": "standalone",
-  "themeColor": "#ff7a1a",
-  "themeColorDark": "#0b0f14",
-  "navigationColor": "#0b0f14",
-  "navigationColorDark": "#0b0f14",
-  "backgroundColor": "#0b0f14",
+  "themeColor": "#f4603a",
+  "themeColorDark": "#161413",
+  "navigationColor": "#161413",
+  "navigationColorDark": "#161413",
+  "backgroundColor": "#161413",
   "startUrl": "/?source=twa",
-  "iconUrl": "https://l1u4xebgwr.dev.onappjet.com/icons/icon-512.png",
-  "maskableIconUrl": "https://l1u4xebgwr.dev.onappjet.com/icons/icon-maskable-512.png",
+  "iconUrl": "https://mechanic-flow.com/icons/icon-512.png",
+  "maskableIconUrl": "https://mechanic-flow.com/icons/icon-maskable-512.png",
   "appVersionName": "1.0.0",
   "appVersionCode": 1,
   "shortcuts": [
@@ -19,17 +19,17 @@
       "name": "Book a service",
       "shortName": "Book",
       "url": "/app.html?source=twa",
-      "chosenIconUrl": "https://mechanic-flow.example/icons/icon-192.png"
+      "chosenIconUrl": "https://mechanic-flow.com/icons/icon-192.png"
     },
     {
       "name": "Live city maps",
       "shortName": "Live maps",
       "url": "/cities.html?source=twa",
-      "chosenIconUrl": "https://mechanic-flow.example/icons/icon-192.png"
+      "chosenIconUrl": "https://mechanic-flow.com/icons/icon-192.png"
     }
   ],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://l1u4xebgwr.dev.onappjet.com/manifest.webmanifest",
+  "webManifestUrl": "https://mechanic-flow.com/manifest.webmanifest",
   "fallbackType": "customtabs",
   "features": {
     "locationDelegation": {
@@ -42,7 +42,7 @@
   "enableNotifications": false,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "https://mechanic-flow.example/",
+  "fullScopeUrl": "https://mechanic-flow.com/",
   "minSdkVersion": 21,
   "orientation": "portrait",
   "fingerprints": [],
